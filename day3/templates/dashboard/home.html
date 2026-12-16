@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookIt Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f3f4f6; padding: 40px; }
+        .container { max-width: 900px; margin: auto; }
+        .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .card { background: white; padding: 25px; border-radius: 10px; }
+        .number { font-size: 32px; font-weight: bold; color: #2563eb; }
+        button { padding: 10px 20px; background: #dc2626; color: white; border: 0; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>BookIt Dashboard</h1>
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Bookings</h3>
+            <p class="number">{{ total_bookings }}</p>
+        </div>
+        <div class="card">
+            <h3>Pending Bookings</h3>
+            <p class="number">{{ pending_bookings }}</p>
+        </div>
+        <div class="card">
+            <h3>Total Customers</h3>
+            <p class="number">{{ total_customers }}</p>
+        </div>
+        <div class="card">
+            <h3>Active Services</h3>
+            <p class="number">{{ total_services }}</p>
+        </div>
+    </div>
+
+    <br>
+    <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</div>
+</body>
+</html>
