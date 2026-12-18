@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookIt Login</title>
+    <style>
+        body { font-family: Arial; background: #f3f4f6; display: grid; place-items: center; min-height: 90vh; }
+        .box { background: white; padding: 35px; border-radius: 10px; width: 320px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #2563eb; color: white; border: 0; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>BookIt Login</h2>
+    {% if form.errors %}
+        <p style="color:red;">Invalid username or password.</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <label>Username</label>
+        {{ form.username }}
+        <label>Password</label>
+        {{ form.password }}
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
